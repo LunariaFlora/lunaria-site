@@ -1,0 +1,17 @@
+{
+  "name": "lunaria-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:a": "vite prototypes/a",
+    "dev:b": "vite prototypes/b",
+    "dev:c": "vite prototypes/c",
+    "build": "node scripts/build-all.mjs",
+    "shoot": "node scripts/shoot.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0",
+    "three": "^0.187.0",
+    "vite": "^8.4.2"
+  }
+}
