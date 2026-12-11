@@ -34,3 +34,5 @@ h1,h2,h3,p{margin:0}.profile h1{font:normal clamp(78px,8.25vw,132px)/1.12 var(--
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
 
 .dialogbar{align-items:stretch;gap:4px}.dialogbar button{outline-offset:-4px}.dialogbar button:focus-visible{outline:2px solid #49637f}
+.record[href] .record-art img{min-height:0;object-fit:contain;image-rendering:auto}
+.record[href]:hover h2,.record[href]:focus-visible h2{text-decoration:underline;text-underline-offset:4px}

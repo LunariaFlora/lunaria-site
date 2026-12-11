@@ -20,6 +20,10 @@ export const sections = {
 
 // WORK — projects and competitions. Owner will choose the real ones later.
 export const work = [
+  { id: 'nuonota', kind: { zh: '创意编程', en: 'Creative coding' },
+    title: { zh: '努昂诺塔 · 网页桌宠', en: 'Nuonota · Web Desk Pet' },
+    summary: { zh: '拖动月灵，观察光带怎样跟上身体。', en: 'Drag the moon spirit and watch its ribbons catch up.' },
+    href: '../pet/' },
   { id: 'w1', kind: { zh: '机器人竞赛', en: 'Robotics competition' }, title: { zh: '项目卡 01（占位）', en: 'Project 01 (placeholder)' }, placeholder: true },
   { id: 'w2', kind: { zh: 'AI 工具', en: 'AI tooling' },           title: { zh: '项目卡 02（占位）', en: 'Project 02 (placeholder)' }, placeholder: true },
   { id: 'w3', kind: { zh: '硬件与结构', en: 'Hardware' },           title: { zh: '项目卡 03（占位）', en: 'Project 03 (placeholder)' }, placeholder: true },

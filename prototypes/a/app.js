@@ -7,6 +7,7 @@ import memoryArt from './art/memory.png';
 import roverScreen from './art/desktop-rover.png';
 import chipArt from './art/chip.png';
 import gearArt from './art/gears.png';
+import petArt from '../pet/assets/portrait.webp';
 const images={work:workArt,writing:writingArt,memory:memoryArt};
 const dict={
   os:['Archive OS','Archive OS'],desktop:['桌面','Desktop'],lang:['语言','Language'],draft:['简介草稿','Intro draft'],
@@ -57,7 +58,14 @@ function desktop(){
 function pageHead(id,title,extension){return `<div class="pagehead"><div><div class="profile-path">${folder} ~/desktop/${id}.${extension}</div><h1>${title}</h1></div><a class="back" href="#/">← ${t('back')}</a></div>`}
 function directory(id){
   const isWork=id==='work',rows=isWork?work:writing;
-  app.innerHTML=`<section class="page">${pageHead(id,l(sections[id]),'dir')}<div class="records">${rows.map((r,i)=>`<article class="record">${chrome(r.id+'.'+(isWork?'project':'txt'))}<div class="record-art motif-${i}"><img src="${[images[id],chipArt,gearArt][i]}" alt=""></div><div class="record-copy${r.placeholder?' pending':''}"><h2>${isWork?l(r.kind):l(r.title)}</h2>${isWork?`<span class="${r.placeholder?'stamp':''}">${l(r.title)}</span>`:''}</div></article>`).join('')}</div></section>`;
+  const covers={w1:workArt,w2:chipArt,w3:gearArt,nuonota:petArt};
+  const cards=rows.map(r=>{
+    const frame=chrome(r.id+'.'+(isWork?'project':'txt'));
+    const art=`<div class="record-art"><img src="${covers[r.id] || images[id]}" alt=""></div>`;
+    if(r.href)return `<a class="record" href="${r.href}">${frame}${art}<div class="record-copy"><small>${l(r.kind)}</small><h2>${l(r.title)} ↗</h2><p>${l(r.summary)}</p></div></a>`;
+    return `<article class="record">${frame}${art}<div class="record-copy${r.placeholder?' pending':''}"><h2>${isWork?l(r.kind):l(r.title)}</h2>${isWork?`<span class="${r.placeholder?'stamp':''}">${l(r.title)}</span>`:''}</div></article>`;
+  });
+  app.innerHTML=`<section class="page">${pageHead(id,l(sections[id]),'dir')}<div class="records">${cards.join('')}</div></section>`;
 }
 const memHref=s=>link('memory'+(s?'/'+s:''));
 function room(){

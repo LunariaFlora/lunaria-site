@@ -52,7 +52,10 @@ function detailPage(id){
   return '<main class="wrap detail"><a class="back" href="#/memory?block='+id+'">← '+local('back')+'</a><div class="spread"><div class="detail-image"><div class="plate-label"><i>Fig. '+folios[i]+'</i><span>'+local('memory')+'</span></div>'+surface(id,true)+'<div class="rotation"><span>'+local('turnHint')+'</span>'+spin()+'</div></div><article class="folio"><div class="folio-type">'+local(id==='study'?'reading':id==='castle'?'worlds':'travel')+'</div><h1>'+local(id)+'</h1>'+notes(id)+'</article></div></main>';
 }
 function workPage(){
-  return '<main class="wrap">'+heading('work','work')+'<div class="work-spread"><figure class="work-plate"><div class="plate-label"><i>Fig. W</i><span>'+local('robot')+'</span></div>'+surface('work',true)+'<figcaption>'+local('robotCaption')+spin()+'</figcaption></figure><div class="project-list">'+work.map((p,i)=>'<article class="project"><i>'+n(i)+'</i><div><h2>'+tr(p.kind)+'</h2><span class="pending">'+tr(p.title)+'</span></div></article>').join('')+'</div></div></main>';
+  const cards=work.map((p,i)=>p.href
+    ? `<a class="project" href="${p.href}"><i>${n(i)}</i><div><small>${tr(p.kind)}</small><h2>${tr(p.title)} ↗</h2><p>${tr(p.summary)}</p></div></a>`
+    : `<article class="project"><i>${n(i)}</i><div><h2>${tr(p.kind)}</h2><span class="pending">${tr(p.title)}</span></div></article>`);
+  return '<main class="wrap">'+heading('work','work')+'<div class="work-spread"><figure class="work-plate"><div class="plate-label"><i>Fig. W</i><span>'+local('robot')+'</span></div>'+surface('work',true)+'<figcaption>'+local('robotCaption')+spin()+'</figcaption></figure><div class="project-list">'+cards.join('')+'</div></div></main>';
 }
 function writingPage(){return '<main class="wrap">'+heading('writing','writing')+writing.map((w,i)=>'<article class="writing-row"><i>'+folios[i]+'.</i><h2>'+tr(w.title)+'</h2><span class="pending">'+local('essay')+'</span></article>').join('')+'</main>'}
 function change(delta){const i=(ids.indexOf(active.id)+delta+ids.length)%ids.length;location.hash='/memory?block='+ids[i]}

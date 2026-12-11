@@ -34,7 +34,12 @@ function cover(lang,t){
 }
 function ledger(route,lang,t){
   const items=route==='work'?work:writing;
-  return `<main class="ledger"><div class="ledgerhead">${sketch(route)}<h1>${t(route)}</h1></div><div class="project-list">${items.map((item,i)=>`<article class="project"><span class="serial">${String(i+1).padStart(2,'0')}</span><div><h2>${item.kind?.[lang] || sections.writing[lang]}</h2><p>${item.title[lang]}</p></div>${item.placeholder?`<small class="draft">${t('pending')}</small>`:''}</article>`).join('')}</div></main>`;
+  const cards=items.map((item,i)=>{
+    const number=`<span class="serial">${String(i+1).padStart(2,'0')}</span>`;
+    if(item.href)return `<a class="project" href="${item.href}">${number}<div><small>${item.kind[lang]}</small><h2>${item.title[lang]} ↗</h2><p>${item.summary[lang]}</p></div></a>`;
+    return `<article class="project">${number}<div><h2>${item.kind?.[lang] || sections.writing[lang]}</h2><p>${item.title[lang]}</p></div>${item.placeholder?`<small class="draft">${t('pending')}</small>`:''}</article>`;
+  });
+  return `<main class="ledger"><div class="ledgerhead">${sketch(route)}<h1>${t(route)}</h1></div><div class="project-list">${cards.join('')}</div></main>`;
 }
 document.addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.classList.add('keyboard-nav')});
 document.addEventListener('pointerdown',()=>document.documentElement.classList.remove('keyboard-nav'));

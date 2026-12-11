@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f7f4"><link rel="icon" href="data:,">
+  <title>努昂诺塔 · Lunaria</title><link rel="stylesheet" href="./page.css">
+</head>
+<body>
+<header>
+  <div class="signature"><span class="crescent" aria-hidden="true"></span>Lunaria<span class="divider">/</span><span data-key="collection">桌宠</span></div>
+  <nav aria-label="Language"><button id="zh" lang="zh-CN">中文</button><button id="en" lang="en">EN</button></nav>
+</header>
+<main>
+  <div class="heading"><div><h1 id="petname" data-key="title">努昂诺塔</h1><p class="latin" data-key="subtitle">Nuonota Pet</p></div>
+    <label class="power"><input id="power" type="checkbox"><span class="switch"></span><span data-key="power">30 fps 省电</span></label>
+  </div>
+  <section class="plate" aria-labelledby="petname">
+    <div class="world">
+      <div class="dome" aria-hidden="true"></div><div class="floor" aria-hidden="true"></div>
+      <div id="poster" aria-hidden="true"><img src="./assets/portrait.webp" alt="" draggable="false"></div><div class="stage" id="stage"></div>
+    </div>
+    <div class="toolbar"><p class="caption" data-key="hint">拖动月灵，再突然换向，看看光带会往哪边摆。</p>
+      <div class="actionbar"><button id="wake" data-act="happy"><i aria-hidden="true">✧</i><span data-key="happy">鞠躬</span></button><button data-act="turn"><i aria-hidden="true">◐</i><span data-key="turn">侧目</span></button><button data-act="orbit"><i aria-hidden="true">⟳</i><span data-key="spin">轻旋一周</span></button></div>
+    </div>
+  </section>
+  <p id="error" role="status" hidden><span data-key="error"></span> <button id="retry" data-key="retry"></button></p>
+  <section class="notes" aria-labelledby="motion-title">
+    <p class="intro" data-key="intro">努昂诺塔是 Windows 桌宠的网页移植。原版是一个可离线运行的 .NET 单文件程序。</p>
+    <div class="motion-row"><div>
+      <h2 id="motion-title" data-key="motion">它是怎么动的</h2>
+      <p data-key="mechanism"></p><p data-key="gather"></p>
+    </div>
+    <figure class="trace">
+      <figcaption><strong data-key="angle">弯曲角度</strong><span class="trace-state" data-key="waiting">等待拖动</span><span class="legend root" data-key="root">根段</span><span class="legend tip" data-key="tip">末段</span></figcaption>
+      <div class="plot"><div class="scale" aria-hidden="true"><span>+24°</span><span>0°</span><span>−24°</span></div><canvas id="trace" role="img" aria-labelledby="plot-note"></canvas></div>
+      <div class="time-scale" aria-hidden="true"><span>−4 s</span><span>−2 s</span><span>0 s</span></div>
+      <p class="plot-note" id="plot-note" data-key="plotNote"></p>
+    </figure></div>
+    <section class="drawings"><h2 data-key="drawings">两种画法</h2>
+      <div class="studies"><figure><div class="swatch"><img src="./assets/atlas-detail.webp" width="240" height="86" loading="lazy" alt=""></div><figcaption><h3 data-key="sprites">精灵图</h3><p data-key="atlas"></p></figcaption></figure>
+      <figure><div class="swatch"><img src="./assets/portrait.webp" class="rig-study" width="100" height="100" loading="lazy" alt=""></div><figcaption><h3 data-key="rig">骨骼模型</h3><p data-key="bones"></p></figcaption></figure></div>
+    </section>
+  </section>
+</main>
+<footer><p data-key="credit"></p><a href="https://github.com/LunariaFlora/nuonota-pet" target="_blank" rel="noopener noreferrer"><span data-key="repo">GitHub 仓库</span> ↗</a></footer>
+<script type="module" src="./page.js"></script>
+</body></html>
